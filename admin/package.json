@@ -1,0 +1,1 @@
+{ "name": "kolton-admin", "private": true, "dependencies": { "preact": "10.29.8", "sortablejs": "1.15.7", "esbuild": "0.28.2" } }
