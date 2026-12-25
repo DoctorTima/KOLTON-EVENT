@@ -131,7 +131,7 @@ export function ProgramEdit({ id }) {
   return <div class="ed"><div class="ed-m"><Head back={['#/programs', 'Программы']} title={x.title || 'Новая программа'} />
     <Need x={x} s="programs" list={[['Название', !!x.title], ['Описание', !!x.text], ['Характер', !!x.moods.length], ['Фото', !!x.photo]]} />
     <section class="box"><h2>Главное</h2><Field big area one label="Название" value={x.title} onInput={(v) => set({ title: v })} max={36} placeholder="Например: Шоу мыльных пузырей" />
-      <Field area label="Описание" value={x.text} onInput={(v) => set({ text: v })} max={170} placeholder="Одно-два предложения: что увидят и что будут делать гости" />
+      <Field area label="Описание" value={x.text} onInput={(v) => set({ text: v })} max={280} placeholder="Одно-два предложения: что увидят и что будут делать гости" />
       <div class="f"><span class="lb">Цена</span><Price p={x} key={id} /></div></section>
     <section class="box"><h2>Где показывать</h2><Choice label="Направление" options={CATS} value={x.cat} onChange={(v) => set({ cat: v })} />
       <Choice multi label="Характер" hint="Можно два. По нему гости выбирают программы на сайте." options={MOODS} value={x.moods} onChange={(v) => set({ moods: MOODS.map((m) => m[0]).filter((k) => v.includes(k)) })} />
