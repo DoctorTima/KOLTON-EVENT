@@ -85,7 +85,7 @@ keep={x[0].split('/')[0] for x in OZ if x[0].startswith('tild')}|{'tild6562-3363
 print('убрано кадров c05:',[x[0].split('/')[1] for x in old if x[0].split('/')[0] not in keep])
 R(m.group(0),m.group(0).replace(m.group(1),json.dumps([list(x) for x in OZ],ensure_ascii=False,separators=(',',':'))).replace('"cover":8','"cover":0'))
 # «Ёлки» — первой
-NY=[('ny-team','Дед Мороз, Снегурочка и эльфы',1),('ny-dm-snegurochka','Дед Мороз и Снегурочка приедут к вам в гости'),('ny-gift','И, конечно, с подарками'),('ny-snegurochka','Снегурочка у камина'),
+NY=[('ny-team','Дед Мороз, Снегурочка и эльфы',1,'42%'),('ny-dm-snegurochka','Дед Мороз и Снегурочка приедут к вам в гости'),('ny-gift','И, конечно, с подарками'),('ny-snegurochka','Снегурочка у камина'),
  ('ny-guitar','Дед Мороз ещё и на гитаре играет'),('ny-elves','Эльфы разбирают подарки',1),('ny-stage','Выход на сцену: праздник для большого зала'),('ny-dm-street','Ёлка на улице, в снегопад'),
  ('ny-husky','Хаски ждут гостей у саней',0,'12%'),('ny-rabbit','Кролик в корзинке',1),('ny-goat','Козочка в снегу'),('ny-straw','Соломенные фигурки в декоре'),
  ('ny-cocoa','Горячий напиток на морозе'),('ny-plov','Плов из казана'),('ny-close','С Новым годом!')]
@@ -108,6 +108,9 @@ R(how_end,how_end.replace("\n  </div>\n</section>","""
 </section>"""))
 R("""    <ol style="flex:1.5 1 480px;min-width:0;margin:0;padding:0;""","""    <div style="flex:1.5 1 480px;min-width:0;display:flex;flex-direction:column;gap:clamp(36px,4vw,56px)">
     <ol style="min-width:0;margin:0;padding:0;""")
+# ── адрес с якорем: на Тильде до загрузки сайта прокрутку занимает текст для поисковиков
+R("""{ const h = location.hash.slice(1), el = h && h[0] !== '/' && h !== 'top' ? document.getElementById(h) : null; if (el && scrollY < 8) setTimeout(() => { if (scrollY < 8) scrollTo(0, el.getBoundingClientRect().top - 72 + scrollY); }, 0); }""",
+  """{ const h = location.hash.slice(1), seo = !!document.querySelector('.kolton-seo'); if (h && h[0] !== '/' && h !== 'top') setTimeout(() => { const el = document.getElementById(h); if (el && (seo || scrollY < 8)) scrollTo(0, el.getBoundingClientRect().top - 72 + scrollY); }, seo ? 80 : 0); }""")
 # ── фонд
 R("""text-transform:uppercase">Партнёрство</p>""","""text-transform:uppercase">Волонтёрство</p>""")
 R("Kolton Event&nbsp;— партнёр благотворительного фонда «ГАЛЧОНОК». Фонд","Больше 10&nbsp;лет мы&nbsp;— волонтёры-актёры благотворительного фонда «ГАЛЧОНОК»: участвуем в&nbsp;его спектаклях. Фонд")

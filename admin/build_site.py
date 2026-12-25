@@ -190,7 +190,7 @@ RT("  if (document.body) boot(); else document.addEventListener('DOMContentLoade
     try { setContent(c); } catch (e) { setContent(null); }
     if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
   });""")
-out=re.sub(r'\(сборка \d+\)','(сборка 17)',head,count=1)+json.dumps(doc,ensure_ascii=False).replace('</script','<\\/script')+tail
+out=re.sub(r'\(сборка \d+\)','(сборка 18)',head,count=1)+json.dumps(doc,ensure_ascii=False).replace('</script','<\\/script')+tail
 os.makedirs('site',exist_ok=True)
 open('site/app.js','w',encoding='utf-8').write(out)
 open('src/default-content.json','w',encoding='utf-8').write(json.dumps(content,ensure_ascii=False,indent=1))
