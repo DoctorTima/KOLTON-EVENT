@@ -2,8 +2,8 @@
 """Сборка 17: сайт читает содержимое из внешнего файла (админка), без него — встроенные тексты, байт в байт как в сборке 15."""
 import json,re,html,sys,subprocess,os
 SRC=os.environ.get('KE_SRC','/tmp/a17src.js')  # собирает v17/patch17.py
-CONTENT_URL=os.environ.get('KE_CONTENT_URL','')   # адрес опубликованного content/site.json
-MEDIA_URL=os.environ.get('KE_MEDIA_URL','')       # адрес папки media/
+CONTENT_URL=os.environ.get('KE_CONTENT_URL','https://storage.yandexcloud.net/kolton-event-85aaohdp/content/site.json')   # адрес опубликованного content/site.json
+MEDIA_URL=os.environ.get('KE_MEDIA_URL','https://storage.yandexcloud.net/kolton-event-85aaohdp/media/')       # адрес папки media/
 a=open(SRC,encoding='utf-8').read()
 i=a.index('var DOC = ')+10
 doc,end=json.JSONDecoder().raw_decode(a[i:]); head,tail=a[:i],a[i+end:]
@@ -190,7 +190,7 @@ RT("  if (document.body) boot(); else document.addEventListener('DOMContentLoade
     try { setContent(c); } catch (e) { setContent(null); }
     if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
   });""")
-out=re.sub(r'\(сборка \d+\)','(сборка 18)',head,count=1)+json.dumps(doc,ensure_ascii=False).replace('</script','<\\/script')+tail
+out=re.sub(r'\(сборка \d+\)','(сборка 19)',head,count=1)+json.dumps(doc,ensure_ascii=False).replace('</script','<\\/script')+tail
 os.makedirs('site',exist_ok=True)
 open('site/app.js','w',encoding='utf-8').write(out)
 open('src/default-content.json','w',encoding='utf-8').write(json.dumps(content,ensure_ascii=False,indent=1))
