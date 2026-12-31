@@ -191,6 +191,9 @@ RT("  if (document.body) boot(); else document.addEventListener('DOMContentLoade
     if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
   });""")
 out=re.sub(r'\(сборка \d+\)','(сборка 19)',head,count=1)+json.dumps(doc,ensure_ascii=False).replace('</script','<\\/script')+tail
+# Telegram: шапка не закреплена, остаётся в начале страницы (правило студии 31.12.2026)
+TG="/* Telegram: шапка не закреплена, остаётся в начале страницы (правило студии 31.12.2026) */\nif(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg');\n(function(){var s=document.createElement('style');s.textContent='html.in-tg #kolton-app header{position:absolute!important}html.in-tg #kolton-app section{scroll-margin-top:0!important}';document.head.appendChild(s)})();\n"
+if 'in-tg' not in out: out=out.replace('*/\n','*/\n'+TG,1)
 os.makedirs('site',exist_ok=True)
 open('site/app.js','w',encoding='utf-8').write(out)
 open('src/default-content.json','w',encoding='utf-8').write(json.dumps(content,ensure_ascii=False,indent=1))

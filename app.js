@@ -1,4 +1,7 @@
 /*! Kolton Event — сайт для Tilda (сборка 19). Подключение: <div id="kolton-app"></div><script src=".../app.js?v=2"></script> */
+/* Telegram: шапка не закреплена, остаётся в начале страницы (правило студии 31.12.2026) */
+if(window.top===window.self&&(window.TelegramWebviewProxy||/Telegram/i.test(navigator.userAgent)))document.documentElement.classList.add('in-tg');
+(function(){var s=document.createElement('style');s.textContent='html.in-tg #kolton-app header{position:absolute!important}html.in-tg #kolton-app section{scroll-margin-top:0!important}';document.head.appendChild(s)})();
 if (!window.React) {
 /**
  * @license React
